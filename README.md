@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# Typing Test App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **basic typing test website** built with **React**, **TypeScript**, and **TailwindCSS** — designed to measure your typing speed and accuracy in real time. Inspired by platforms like [Monkeytype](https://monkeytype.com), it features smooth animations and infinite prompt generation for a seamless typing experience.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Typing Speed (WPM)**  
+  Calculates your **words per minute** based on the number of correct words typed during the session.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Accuracy Tracking**  
+  Displays your **typing accuracy** percentage by comparing your input with the reference text.
 
-## Expanding the ESLint configuration
+- **Infinite Prompt Extension**  
+  As you reach the end of the current prompt, new words are **automatically generated and appended**, creating an **infinite typing flow**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Dynamic Timer**  
+  Starts when you begin typing and stops when time runs out.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Instant Feedback**  
+  Correctly typed characters appear in **green**, incorrect ones in **red**, giving you immediate visual feedback.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech Stack
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **React + TypeScript** – component-driven UI
+- **Vite** – fast, modern build setup
+- **TailwindCSS** – utility-first styling
+- **Custom Hooks** – handle timer and prompt logic
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📦 Installation & Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+You can run this project locally in just a few steps:
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/yourusername/typing-test.git
+   cd typing-test
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Run the application**
+   ```bash
+   npm run dev
+   ```
