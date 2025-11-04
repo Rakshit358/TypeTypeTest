@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
-body {
-  font-family: 'Inter', sans-serif;
+@layer base{
+  html,body {
+    @apply bg-green-950 h-full w-full m-0 p-0;
+  }
+
+  #root {
+    @apply h-full w-full;
+  }
+}
+
+@layer utilities {
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.4);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-blink {
+    animation: blink 1s step-start infinite;
+  }
+  .animate-pop {
+    animation: pop 0.25s ease-out;
+  }
 }

@@ -1,3 +1,54 @@
-export const generatePrompt = () : string => {
-    return "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.";
+const wordList: string[] = [
+  "ability", "able", "about", "above", "accept", "according", "account", "across",
+  "action", "activity", "actually", "add", "address", "administration", "admit",
+  "adult", "affect", "after", "again", "against", "age", "agency", "agent",
+  "ago", "agree", "agreement", "ahead", "air", "all", "allow", "almost",
+  "alone", "along", "already", "also", "although", "always", "American",
+  "among", "amount", "analysis", "animal", "another", "answer", "any", "anyone",
+  "anything", "appear", "apply", "approach", "area", "argue", "arm", "around",
+  "arrive", "art", "article", "artist", "as", "ask", "assume", "at", "attack",
+  "attention", "attorney", "audience", "author", "authority", "available",
+  "avoid", "away", "baby", "back", "bad", "bag", "ball", "bank", "bar", "base",
+  "be", "beat", "beautiful", "because", "become", "bed", "before", "begin",
+  "behavior", "behind", "believe", "benefit", "best", "better", "between",
+  "beyond", "big", "bill", "billion", "bit", "black", "blood", "blue", "board",
+  "body", "book", "born", "both", "box", "boy", "break", "bring", "brother",
+  "budget", "build", "building", "business", "but", "buy", "by", "call", "camera",
+  "campaign", "can", "cancer", "candidate", "capital", "car", "card", "care",
+  "career", "carry", "case", "catch", "cause", "cell", "center", "central",
+  "century", "certain", "certainly", "chair", "challenge", "chance", "change",
+  "character", "charge", "check", "child", "choice", "choose", "church", "citizen",
+  "city", "civil", "claim", "class", "clear", "clearly", "close", "coach", "cold",
+  "collection", "college", "color", "come", "commercial", "common", "community",
+  "company", "compare", "computer", "concern", "condition", "conference",
+  "consider", "contain", "continue", "control", "cost", "could", "country",
+  "couple", "course", "court", "cover", "create", "crime", "cultural", "culture",
+  "cup", "current", "customer", "cut", "dark", "data", "daughter", "day", "dead",
+  "deal", "death", "debate", "decade", "decide", "decision", "deep", "defense",
+  "degree", "democrat", "democratic", "describe", "design", "despite", "detail",
+  "determine", "develop", "development", "die", "difference", "different",
+  "difficult", "dinner", "direction", "director", "discover", "discuss",
+  "discussion", "disease", "do", "doctor", "dog", "door", "down", "draw", "dream",
+  "drive", "drop", "drug", "during", "each", "early", "east", "easy", "eat",
+  "economic", "economy", "edge", "education", "effect", "effort", "eight",
+  "either", "election", "else", "employee", "end", "energy", "enjoy", "enough",
+  "enter", "entire", "environment", "especially", "establish", "even", "evening",
+  "event", "ever", "every", "everybody", "everyone", "everything", "evidence",
+  "exactly", "example", "executive", "exist", "expect", "experience", "expert",
+  "explain", "eye", "face", "fact", "factor", "fail", "fall", "family", "far",
+  "fast", "father", "fear", "federal", "feel", "feeling", "few", "field", "fight",
+  "figure", "fill", "film", "final", "finally", "financial", "find", "fine", "finger",
+  "finish", "fire", "firm", "first", "fish", "five", "floor", "fly", "focus",
+  "follow", "food", "foot", "for", "force", "foreign", "forget", "form", "former",
+  "forward", "four", "free", "friend", "from", "front", "full", "fund", "future"
+];
+
+
+export const generatePrompt = (wordCount: number = 50): string => {
+  const words: string[] = [];
+  for (let i = 0; i < wordCount; i++) {
+    const randomWord = wordList[Math.floor(Math.random() * wordList.length)];
+    words.push(randomWord);
+  }
+  return words.join(" ");
 };
